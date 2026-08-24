@@ -15,6 +15,8 @@ const (
 	EventGuildMemberAdd        EventType = "GUILD_MEMBER_ADD"
 	EventGuildMemberUpdate     EventType = "GUILD_MEMBER_UPDATE"
 	EventGuildMemberRemove     EventType = "GUILD_MEMBER_REMOVE"
+	EventGroupMemberAdd        EventType = "GROUP_MEMBER_ADD"    // 群成员加入
+	EventGroupMemberRemove     EventType = "GROUP_MEMBER_REMOVE" // 群成员退出
 	EventMessageCreate         EventType = "MESSAGE_CREATE"
 	EventMessageReactionAdd    EventType = "MESSAGE_REACTION_ADD"
 	EventMessageReactionRemove EventType = "MESSAGE_REACTION_REMOVE"
@@ -69,6 +71,7 @@ var intentEventMap = map[Intent][]EventType{
 	},
 	IntentInteraction: {EventInteractionCreate},
 	IntentEnterAIO:    {EventEnterAIO},
+	IntentGROUPAIO:    {EventGroupMemberAdd, EventGroupMemberRemove}, // 群成员加入  群成员退出
 }
 
 var eventIntentMap = transposeIntentEventMap(intentEventMap)

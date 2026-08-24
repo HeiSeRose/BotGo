@@ -132,3 +132,5 @@ type WSSubscribeMsgStatus SubscribeMessageStatusData
 
 // WSEnterAIOData 进入aio事件
 type WSEnterAIOData EnterAIO
+
+type WsGroupData GroupData
