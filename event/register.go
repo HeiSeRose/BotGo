@@ -38,8 +38,8 @@ var DefaultHandlers struct {
 	SubscribeMsgStatus SubscribeMsgStatusEventHandler
 	C2CFriend          C2CFriendEventHandler
 
-	EnterAIO             EnterAIOEventHandler
-	GroupAIOEventHandler GroupAIOEventHandler
+	EnterAIO          EnterAIOEventHandler
+	GroupEventHandler GroupEventHandler
 }
 
 // ReadyHandler 可以处理 ws 的 ready 事件
@@ -126,7 +126,7 @@ type SubscribeMsgStatusEventHandler func(event *dto.WSPayload, data *dto.WSSubsc
 // EnterAIOEventHandler 进入AIO事件 handler
 type EnterAIOEventHandler func(event *dto.WSPayload, data *dto.WSEnterAIOData) error
 
-type GroupAIOEventHandler func(event *dto.WSPayload, data *dto.WsGroupData) error
+type GroupEventHandler func(event *dto.WSPayload, data *dto.WsGroupData) error
 
 // RegisterHandlers 注册事件回调，并返回 intent 用于 websocket 的鉴权
 func RegisterHandlers(handlers ...interface{}) dto.Intent {
@@ -157,8 +157,8 @@ func RegisterHandlers(handlers ...interface{}) dto.Intent {
 		case EnterAIOEventHandler:
 			DefaultHandlers.EnterAIO = handle
 			i = i | dto.EventToIntent(dto.EventEnterAIO)
-		case GroupAIOEventHandler:
-			DefaultHandlers.GroupAIOEventHandler = handle
+		case GroupEventHandler:
+			DefaultHandlers.GroupEventHandler = handle
 			i = i | dto.EventToIntent(dto.EventGroupMemberAdd, dto.EventGroupMemberRemove)
 		default:
 		}
@@ -249,8 +249,8 @@ func registerMessageHandlers(i dto.Intent, handlers ...interface{}) dto.Intent {
 		case C2CMessageEventHandler:
 			DefaultHandlers.C2CMessage = handle
 			i = i | dto.EventToIntent(dto.EventC2CMessageCreate)
-		case GroupAIOEventHandler:
-			DefaultHandlers.GroupAIOEventHandler = handle
+		case GroupEventHandler:
+			DefaultHandlers.GroupEventHandler = handle
 			i = i | dto.EventToIntent(dto.EventGroupMemberAdd, dto.EventGroupMemberRemove)
 		default:
 		}
