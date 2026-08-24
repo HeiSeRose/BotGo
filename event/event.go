@@ -62,8 +62,9 @@ var eventParseFuncMap = map[dto.OPCode]map[dto.EventType]eventParseFunc{
 		dto.EventC2CFriendAdd:         c2cFriendAddHandler,
 		dto.EventC2CFriendDel:         c2cFriendDelHandler,
 		dto.EventEnterAIO:             enterAIOHandler,
-		dto.EventGroupMemberAdd:       GROUPHandler, // 群成员加入
-		dto.EventGroupMemberRemove:    GROUPHandler, // 群成员退出
+		dto.EventGroupMemberAdd:       GROUPHandler,          // 群成员加入
+		dto.EventGroupMemberRemove:    GROUPHandler,          // 群成员退出
+		dto.EventGroupJoinRequest:     EventGroupJoinRequest, // 用户申请加群事件
 	},
 }
 
@@ -380,4 +381,16 @@ func GROUPHandler(payload *dto.WSPayload, message []byte) error {
 	}
 	return nil
 
+}
+
+// 用户申请加群事件
+func EventGroupJoinRequest(payload *dto.WSPayload, message []byte) error {
+	data := &dto.WsGroupJoinData{}
+	if err := ParseData(message, data); err != nil {
+		return err
+	}
+	if DefaultHandlers.GroupJoinHandler != nil {
+		return DefaultHandlers.GroupJoinHandler(payload, data)
+	}
+	return nil
 }

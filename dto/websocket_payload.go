@@ -134,3 +134,6 @@ type WSSubscribeMsgStatus SubscribeMessageStatusData
 type WSEnterAIOData EnterAIO
 
 type WsGroupData GroupData
+
+// 用户申请加群事件
+type WsGroupJoinData GroupJoinData

@@ -47,6 +47,7 @@ const (
 	EventC2CFriendAdd          EventType = "FRIEND_ADD"
 	EventC2CFriendDel          EventType = "FRIEND_DEL"
 	EventEnterAIO              EventType = "ENTER_AIO"
+	EventGroupJoinRequest      EventType = "GROUP_JOIN_REQUEST" // 用户申请加群事件
 )
 
 // intentEventMap 不同 intent 对应的事件定义
@@ -58,7 +59,7 @@ var intentEventMap = map[Intent][]EventType{
 	IntentGuildMembers:  {EventGuildMemberAdd, EventGuildMemberUpdate, EventGuildMemberRemove},
 	IntentGuildMessages: {EventMessageCreate, EventMessageDelete},
 	IntentGroupMessages: {EventGroupAtMessageCreate, EventGroupMessageCreate, EventC2CMessageCreate, EventSubscribeMsgStatus,
-		EventC2CFriendAdd, EventC2CFriendDel},
+		EventC2CFriendAdd, EventC2CFriendDel, EventGroupJoinRequest},
 
 	IntentGuildMessageReactions: {EventMessageReactionAdd, EventMessageReactionRemove},
 	IntentGuildAtMessage:        {EventAtMessageCreate, EventPublicMessageDelete},
@@ -71,7 +72,8 @@ var intentEventMap = map[Intent][]EventType{
 	},
 	IntentInteraction:      {EventInteractionCreate},
 	IntentEnterAIO:         {EventEnterAIO},
-	IntentGroupMemberEvent: {EventGroupMemberAdd, EventGroupMemberRemove}, // 群成员加入  群成员退出
+	IntentGroupMemberEvent: {EventGroupMemberAdd, EventGroupMemberRemove}, // 群成员加入  群成员退出 1 << 24
+
 }
 
 var eventIntentMap = transposeIntentEventMap(intentEventMap)

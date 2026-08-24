@@ -40,6 +40,7 @@ var DefaultHandlers struct {
 
 	EnterAIO          EnterAIOEventHandler
 	GroupEventHandler GroupEventHandler
+	GroupJoinHandler  GroupJoinHandler
 }
 
 // ReadyHandler 可以处理 ws 的 ready 事件
@@ -127,6 +128,8 @@ type SubscribeMsgStatusEventHandler func(event *dto.WSPayload, data *dto.WSSubsc
 type EnterAIOEventHandler func(event *dto.WSPayload, data *dto.WSEnterAIOData) error
 
 type GroupEventHandler func(event *dto.WSPayload, data *dto.WsGroupData) error
+
+type GroupJoinHandler func(event *dto.WSPayload, data *dto.WsGroupJoinData) error
 
 // RegisterHandlers 注册事件回调，并返回 intent 用于 websocket 的鉴权
 func RegisterHandlers(handlers ...interface{}) dto.Intent {
@@ -252,6 +255,9 @@ func registerMessageHandlers(i dto.Intent, handlers ...interface{}) dto.Intent {
 		case GroupEventHandler:
 			DefaultHandlers.GroupEventHandler = handle
 			i = i | dto.EventToIntent(dto.EventGroupMemberAdd, dto.EventGroupMemberRemove)
+		case GroupJoinHandler:
+			DefaultHandlers.GroupJoinHandler = handle
+			i = i | dto.EventToIntent(dto.EventGroupJoinRequest) //用户申请加群事件
 		default:
 		}
 	}
