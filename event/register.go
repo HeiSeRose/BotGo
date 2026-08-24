@@ -157,6 +157,9 @@ func RegisterHandlers(handlers ...interface{}) dto.Intent {
 		case EnterAIOEventHandler:
 			DefaultHandlers.EnterAIO = handle
 			i = i | dto.EventToIntent(dto.EventEnterAIO)
+		case GroupAIOEventHandler:
+			DefaultHandlers.GroupAIOEventHandler = handle
+			i = i | dto.EventToIntent(dto.EventGroupMemberAdd, dto.EventGroupMemberRemove)
 		default:
 		}
 	}
