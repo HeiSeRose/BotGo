@@ -66,7 +66,7 @@ func HTTPHandler(w http.ResponseWriter, r *http.Request, credentials *token.QQBo
 		log.Errorf("unmarshal http callback body error: %s, traceID: %s", err, traceID)
 		return
 	}
-	log.Info("payload:%+v", payload)
+	log.Infof("payload:%+v", payload)
 	// 原始数据放入，parse 的时候需要从里面提取 d
 	payload.RawMessage = body
 	payload.Session = &dto.Session{AppID: credentials.AppID}

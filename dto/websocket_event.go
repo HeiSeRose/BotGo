@@ -69,9 +69,9 @@ var intentEventMap = map[Intent][]EventType{
 		EventForumThreadCreate, EventForumThreadUpdate, EventForumThreadDelete, EventForumPostCreate,
 		EventForumPostDelete, EventForumReplyCreate, EventForumReplyDelete, EventForumAuditResult,
 	},
-	IntentInteraction: {EventInteractionCreate},
-	IntentEnterAIO:    {EventEnterAIO},
-	IntentGROUPAIO:    {EventGroupMemberAdd, EventGroupMemberRemove}, // 群成员加入  群成员退出
+	IntentInteraction:      {EventInteractionCreate},
+	IntentEnterAIO:         {EventEnterAIO},
+	IntentGroupMemberEvent: {EventGroupMemberAdd, EventGroupMemberRemove}, // 群成员加入  群成员退出
 }
 
 var eventIntentMap = transposeIntentEventMap(intentEventMap)
