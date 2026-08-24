@@ -375,7 +375,7 @@ func GROUPHandler(payload *dto.WSPayload, message []byte) error {
 		return err
 	}
 	if DefaultHandlers.EnterAIO != nil {
-		return DefaultHandlers.GroupAIOEventHandler(payload, data)
+		return DefaultHandlers.GroupEventHandler(payload, data)
 	}
 	return nil
 
