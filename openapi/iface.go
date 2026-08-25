@@ -102,6 +102,9 @@ type MessageAPI interface {
 
 	// RetractGroupMessage 撤回群消息
 	RetractGroupMessage(ctx context.Context, groupID, msgID string, opt ...options.Option) error
+
+	// 入群申请审批
+	GroupJoinRequestApproval(ctx context.Context, GroupOpenid, MemberOpenid string, opt ...options.Option) error
 }
 
 // GuildAPI guild 相关接口

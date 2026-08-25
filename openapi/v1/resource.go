@@ -81,6 +81,8 @@ const (
 
 	settingGuideURI   uri = "/channels/{channel_id}/settingguide"
 	dmSettingGuideURI uri = "/dms/{guild_id}/settingguide"
+
+	GrouJoinRequestApprovalURI = "/v2/groups/{group_openid}/approval_join_request/{member_openid}" //入群申请审批
 )
 
 // getURL 获取接口地址，会处理沙箱环境判断

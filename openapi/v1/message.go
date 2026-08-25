@@ -213,3 +213,18 @@ func getOptions(_ context.Context, opt ...options.Option) *options.Options {
 	}
 	return opts
 }
+
+// 入群申请审批
+func (o *openAPI) GroupJoinRequestApproval(ctx context.Context, GroupOpenid, MemberOpenid, op, JoinRequestId string,
+	opt ...options.Option) error {
+	msg := &dto.GroupJoinRequestApprovalData{
+		Op:            op,
+		JoinRequestId: JoinRequestId,
+	}
+	reqCMD := o.request(ctx).
+		SetPathParam("group_openid", GroupOpenid).
+		SetPathParam("member_openid", MemberOpenid).
+		SetBody(msg)
+	_, err := baseRequest(ctx, reqCMD, http.MethodPost, o.getURL(GrouJoinRequestApprovalURI), opt...)
+	return err
+}
