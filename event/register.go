@@ -163,9 +163,6 @@ func RegisterHandlers(handlers ...interface{}) dto.Intent {
 		case GroupEventHandler:
 			DefaultHandlers.GroupEventHandler = handle
 			i = i | dto.EventToIntent(dto.EventGroupMemberAdd, dto.EventGroupMemberRemove)
-		case GroupJoinHandler:
-			DefaultHandlers.GroupJoinHandler = handle
-			i = i | dto.EventToIntent(dto.EventGroupJoinRequest) //用户申请加群事件
 		default:
 		}
 	}
