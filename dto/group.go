@@ -50,8 +50,8 @@ type JoinRequestList struct {
 type JoinRequestData struct {
 	JoinRequestId string         `json:"join_request_id"` //申请ID,需要在申请接口回传
 	RiskTips      string         `json:"risk_tips"`       //安全提示语；可疑消息直接返回 warning_tips；普通消息命中 sec_risk_rules 时返回 top_tips
-	UnionOpenid   string         `json:"union_openid"`    // 用户在应用/开放平台下的统一标识（如有）
-	MemberOpenid  string         `json:"member_openid"`   // 申请人 openid
+	UnionOpenid   string         `json:"union_openid"`    //用户在应用/开放平台下的统一标识（如有）
+	MemberOpenid  string         `json:"member_openid"`   //申请人 openid
 	Username      string         `json:"username"`        //申请人昵称
 	ApplyAt       string         `json:"apply_at"`        //申请时间戳（RFC3339 格式）
 	ApplySource   string         `json:"apply_source"`    //申请来源：self_apply 主动申请，invited 被邀请
