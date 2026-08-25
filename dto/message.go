@@ -1,5 +1,26 @@
 package dto
 
+type MessageTest struct {
+	Id        string    `json:"id"`
+	Content   string    `json:"content"`
+	Timestamp Timestamp `json:"timestamp"`
+	Author    struct {
+		Id           string `json:"id"`
+		Username     string `json:"username"`
+		Bot          bool   `json:"bot"`
+		MemberOpenid string `json:"member_openid"`
+		MemberRole   string `json:"member_role"`
+		UnionOpenid  string `json:"union_openid"`
+	} `json:"author"`
+	GroupId      string `json:"group_id"`
+	GroupOpenid  string `json:"group_openid"`
+	MessageScene struct {
+		Source string   `json:"source"`
+		Ext    []string `json:"ext"`
+	} `json:"message_scene"`
+	MessageType int `json:"message_type"`
+}
+
 // Message 消息结构体定义
 type Message struct {
 	// 消息ID

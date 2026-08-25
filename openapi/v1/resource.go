@@ -24,7 +24,7 @@ const (
 	channelRolesPermissionsURI uri = "/channels/{channel_id}/roles/{role_id}/permissions"
 
 	messagesURI       uri = "/channels/{channel_id}/messages"
-	groupMessagesURI  uri = "/v2/groups/{group_id}/messages"
+	groupMessagesURI  uri = "/v2/groups/{group_id}/messages" // 发送群聊消息
 	groupRichMediaURI uri = "/v2/groups/{group_id}/files"
 
 	c2cMessagesURI  uri = "/v2/users/{user_id}/messages"
